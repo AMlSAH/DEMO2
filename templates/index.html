@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'index' %}">Главная</a>
+        {% if user.is_authenticated %}
+            <span>Привет, {{ user.first_name|default:user.username }}!</span>
+            <a href="{% url 'bid_type' %}">Типы заявок</a>
+            <a href="{% url 'bid' %}">Мои заявки</a>
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+            <a href="{% url 'register_view' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+    <hr>
+
+    <h1>Добро пожаловать на сайт заявок</h1>
+    {% if user.is_authenticated %}
+        <p>Вы вошли как {{ user.username }}. Ваш телефон: {{ user.phone }}.</p>
+        <p>Здесь вы можете создавать и просматривать заявки на обучение.</p>
+    {% else %}
+        <p>Пожалуйста, <a href="{% url 'login' %}">войдите</a> или
+            <a href="{% url 'register_view' %}">зарегистрируйтесь</a>, чтобы работать с заявками.</p>
+    {% endif %}
+</body>
+</html>
